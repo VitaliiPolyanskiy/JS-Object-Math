@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+
+<html lang="uk" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Рух елемента по колу</title>
+</head>
+
+<body>
+    <span id="elemToMove" style="position: absolute; left:0; top:0">😊</span>
+    <script type="text/javascript">
+        let R = 80,               // радіус кола
+            a = 0,                // кут (у радіанах)
+            da = 3 * Math.PI / 180,  // приріст кута
+            delay = 50;           // затримка 
+        let elem = document.getElementById("elemToMove");
+
+        // функція руху елемента
+        function moveElem() {
+            // зміна координат елемента
+            elem.style.left = 300 + R * Math.cos(a) + "px";
+            elem.style.top = 300 + R * Math.sin(a) + "px";
+            // збільшення кута
+            a += da;
+        }
+        // періодичний виклики функції руху
+        setInterval(moveElem, delay);
+    </script>
+</body>
+
+</html>
